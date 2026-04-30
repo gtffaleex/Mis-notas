@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MisNotas</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f14;--card:#1c1c27;--inner:#13131a;--border:#2a2a38;
+  --accent:#7c6af7;--accent2:#f76ab4;--green:#4dffb4;--yellow:#ffd166;--red:#ff6b6b;
+  --text:#e8e8f0;--muted:#6b6b85;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;padding-bottom:80px}
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+.hdr{background:#1a1830;padding:32px 16px 18px;border-bottom:1px solid var(--border)}
+.hdr h1{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr p{color:var(--muted);font-size:11px;margin-top:2px}
+.gcard{margin:14px 14px 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.glabel{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.gval{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1.1}
+.gbadge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:6px;display:inline-block}
+.bok{background:rgba(77,255,180,.15);color:var(--green)}.bmid{background:rgba(255,209,102,.15);color:var(--yellow)}.bko{background:rgba(255,107,107,.15);color:var(--red)}.bnone{background:rgba(107,107,133,.12);color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 14px 0}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
+.sv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.sl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.cg{color:var(--green)}.cr{color:var(--red)}.ca{color:var(--accent)}
+.savebar{display:flex;gap:8px;margin:12px 14px 0}
+.savebtn{flex:1;background:var(--accent);border:none;border-radius:10px;color:#fff;font-family:'DM Mono',monospace;font-size:12px;font-weight:600;padding:10px;cursor:pointer}
+.savebtn:active{background:#6355d8}
+.loadbtn{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Mono',monospace;font-size:12px;padding:10px;cursor:pointer}
+.savestatus{font-size:11px;color:var(--green);text-align:center;margin-top:6px;min-height:16px;padding:0 14px}
+.list{padding:14px 14px 0;display:flex;flex-direction:column;gap:10px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.sc.open{border-color:var(--accent)}
+.sh{display:flex;align-items:center;padding:14px 16px;gap:10px;cursor:pointer;user-select:none}
+.sh:active{background:rgba(255,255,255,.02)}
+.sname{flex:1;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfin{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;min-width:40px;text-align:right;flex-shrink:0}
+.chev{color:var(--muted);font-size:11px;flex-shrink:0;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.sb{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.sb.open{display:block}
+.ecols{display:flex;gap:8px;padding:10px 0 4px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.cn{flex:1}.cpct{width:48px;text-align:center}.cgr{width:48px;text-align:center}.cc{min-width:30px;text-align:right}
+.erow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(42,42,56,.5)}
+.ename{flex:1;min-width:0;background:var(--inner);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-family:'DM Mono',monospace;font-size:12px;color:var(--text);outline:none}
+.ename.ro{color:var(--muted);cursor:default}
+.epct{width:48px;background:var(--inner);border:1px solid var(--border);border-radius:8px;padding:6px 4px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);outline:none;text-align:center;cursor:default}
+.egrade{width:48px;background:var(--inner);border:1px solid var(--accent);border-radius:8px;padding:6px 4px;font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--text);outline:none;text-align:center}
+.egrade:focus{background:#1e1a3a}
+.econtr{font-size:11px;color:var(--muted);min-width:30px;text-align:right;flex-shrink:0}
+.pbar{margin-top:10px}.pbtrack{height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.pbfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.sec-label{font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 2px;font-weight:600}
+.resetbtn{display:block;margin:22px auto 0;background:none;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:'DM Mono',monospace;font-size:11px;padding:8px 18px;cursor:pointer}
+.egrade::placeholder{color:#44445a}
+.tabs{display:flex;margin:14px 14px 0;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tab{flex:1;padding:11px 6px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;text-align:center;cursor:pointer;color:var(--muted);background:none;border:none;transition:all .2s}
+.tab.active{background:var(--accent);color:#fff}
+.section{display:none}.section.active{display:block}
+.cal-wrap{margin:14px 14px 0}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav button{background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:16px;width:34px;height:34px;cursor:pointer}
+.cal-month{font-family:'Syne',sans-serif;font-size:15px;font-weight:800}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-dow{font-size:9px;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.5px}
+.cal-day{background:var(--card);border:1px solid var(--border);border-radius:8px;min-height:46px;padding:4px;cursor:pointer;transition:border-color .15s}
+.cal-day.today{border-color:var(--accent)}.cal-day.empty{background:none;border-color:transparent;cursor:default}
+.cal-dn{font-size:11px;font-weight:600;color:var(--muted)}.cal-day.today .cal-dn{color:var(--accent)}
+.cal-dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}
+.cal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;align-items:flex-end}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:18px 18px 0 0;width:100%;padding:20px 18px 40px;border-top:1px solid var(--border);max-height:80vh;overflow-y:auto}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:14px}
+.modal-close{float:right;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;margin-top:-4px}
+.exam-event{display:flex;align-items:center;justify-content:space-between;background:var(--inner);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.exam-event-name{font-size:13px;font-weight:600}.exam-event-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.exam-event-del{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer}
+.add-exam-event{width:100%;background:none;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-family:'DM Mono',monospace;font-size:12px;padding:10px;cursor:pointer;margin-top:4px}
+.subj-picker{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.subj-opt{background:var(--inner);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer;text-align:left;color:var(--text);font-family:'DM Mono',monospace}
+.picker-title{font-size:12px;color:var(--muted);margin-bottom:6px}
+.picker-back{background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-family:'DM Mono',monospace;margin-bottom:10px;padding:0}
+.res-wrap{padding:14px 14px 0}
+.res-empty{color:var(--muted);font-size:12px;text-align:center;margin-top:40px;line-height:1.8}
+.res-month-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px}
+.res-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.res-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.res-info{flex:1;min-width:0}
+.res-date{font-size:10px;color:var(--muted);margin-bottom:2px}
+.res-subj{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-exam{font-size:11px;color:var(--muted);margin-top:1px}
+.res-grade-wrap{display:flex;align-items:flex-end;gap:6px;flex-shrink:0}
+.res-box{display:flex;flex-direction:column;align-items:center;gap:3px}
+.res-box-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.res-grade-inp{width:48px;background:var(--inner);border:1px solid var(--border);border-radius:8px;padding:6px 4px;font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--text);outline:none;text-align:center}
+.res-grade-inp:focus{border-color:var(--accent);background:#1e1a3a}
+.res-inp-real{border-color:var(--accent2)}.res-inp-real:focus{border-color:var(--accent2)}
+.res-grade-badge{font-size:16px;min-width:24px;text-align:center;padding-bottom:4px}
+.res-future{opacity:0.5}
+.res-grade-inp::placeholder{color:#44445a;font-size:11px}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>MisNotas 📚</h1><p>La Inmaculada Padres Escolapios</p></div>
+<div class="gcard">
+  <div class="glabel">Media general</div>
+  <div class="gval ca" id="gv">—</div>
+  <div class="gbadge bnone" id="gb">Sin notas aún</div>
+</div>
+<div class="stats">
+  <div class="sbox"><div class="sv cg" id="sa">—</div><div class="sl">Aprobadas</div></div>
+  <div class="sbox"><div class="sv cr" id="ss">—</div><div class="sl">Suspensas</div></div>
+  <div class="sbox"><div class="sv ca" id="sc2">—</div><div class="sl">Con nota</div></div>
+</div>
+<div class="tabs">
+  <button class="tab active" id="tab-notas" onclick="switchTab('notas')">📊 Notas</button>
+  <button class="tab" id="tab-cal" onclick="switchTab('cal')">📅 Calendario</button>
+  <button class="tab" id="tab-res" onclick="switchTab('res')">🎯 Resultados</button>
+</div>
+<div class="section active" id="sec-notas">
+  <div class="savebar">
+    <button class="savebtn" onclick="guardar()">💾 Guardar</button>
+    <button class="loadbtn" onclick="cargar()">📂 Cargar</button>
+  </div>
+  <div class="savestatus" id="sts"></div>
+  <div class="list" id="list"></div>
+  <button class="resetbtn" onclick="resetNotas()">↺ Borrar todas las notas</button>
+</div>
+<div class="section" id="sec-cal">
+  <div class="cal-wrap">
+    <div class="cal-nav">
+      <button onclick="calPrev()">‹</button>
+      <div class="cal-month" id="cal-month"></div>
+      <button onclick="calNext()">›</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</div>
+<div class="section" id="sec-res"><div class="res-wrap" id="res-wrap"></div></div>
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">×</button>
+    <div class="modal-title" id="modal-title">Día</div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<script>
+var SUBJECTS=[{name:"Alemán",comps:[{label:"",exams:[{name:"Examen 1",pct:50,grade:""},{name:"Examen 2",pct:50,grade:""}]}]},{name:"Educación en Valores Cívicos y Éticos",comps:[{label:"",exams:[{name:"Cuaderno",pct:10,grade:""},{name:"Actitud",pct:10,grade:""},{name:"Parcial 1",pct:40,grade:""},{name:"Parcial 2",pct:40,grade:""}]}]},{name:"Educación Física",comps:[{label:"",exams:[{name:"Examen 1",pct:50,grade:""},{name:"Examen 2",pct:50,grade:""}]}]},{name:"Educación Plástica, Visual y Audiovisual",comps:[{label:"",exams:[{name:"Examen 1",pct:50,grade:""},{name:"Examen 2",pct:50,grade:""}]}]},{name:"Física y Química",comps:[{label:"",exams:[{name:"Trabajo personal",pct:5,grade:""},{name:"Cuaderno",pct:5,grade:""},{name:"Pruebas cortas",pct:10,grade:""},{name:"Parcial 1",pct:40,grade:""},{name:"Parcial 2",pct:40,grade:""}]}]},{name:"Geografía e Historia",comps:[{label:"",exams:[{name:"Parcial 1",pct:30,grade:""},{name:"Parcial 2",pct:30,grade:""},{name:"Cuaderno",pct:10,grade:""},{name:"Actitud",pct:10,grade:""},{name:"Dinámica",pct:20,grade:""}]}]},{name:"Lengua Castellana y Literatura",comps:[{label:"",exams:[{name:"Lectura comprensiva",pct:10,grade:""},{name:"Gramática",pct:30,grade:""},{name:"Literatura",pct:20,grade:""},{name:"Expresión oral",pct:5,grade:""},{name:"Información",pct:5,grade:""},{name:"Libro de lectura",pct:10,grade:""},{name:"Comunicación",pct:10,grade:""},{name:"Las lenguas",pct:10,grade:""}]}]},{name:"Lengua Extranjera: Inglés",comps:[{label:"C1 · 20%",weight:20,exams:[{name:"Listening",pct:50,grade:""},{name:"Reading",pct:50,grade:""}]},{label:"C2 · 10%",weight:10,exams:[{name:"Writing",pct:100,grade:""}]},{label:"C3 · 10%",weight:10,exams:[{name:"Speaking",pct:100,grade:""}]},{label:"C4 · 5%",weight:5,exams:[{name:"Project",pct:100,grade:""}]},{label:"C5 · 50%",weight:50,exams:[{name:"Verbos",pct:10,grade:""},{name:"Parcial",pct:30,grade:""},{name:"Global",pct:60,grade:""}]},{label:"C6 · 5%",weight:5,exams:[{name:"Project",pct:100,grade:""}]}]},{name:"Matemáticas",comps:[{label:"",exams:[{name:"Parcial 1",pct:40,grade:""},{name:"Parcial 2",pct:40,grade:""},{name:"Formularios",pct:10,grade:""},{name:"Cuaderno",pct:5,grade:""},{name:"Trabajo personal",pct:5,grade:""}]}]},{name:"Religión",comps:[{label:"",exams:[{name:"Parcial",pct:40,grade:""},{name:"Trabajo en clase",pct:40,grade:""},{name:"Cuaderno",pct:20,grade:""}]}]},{name:"Tecnología y Digitalización",comps:[{label:"",exams:[{name:"Parcial 1",pct:15,grade:""},{name:"Parcial 2",pct:15,grade:""},{name:"Documento",pct:10,grade:""},{name:"Hoja de cálculo",pct:10,grade:""},{name:"Scratch",pct:10,grade:""},{name:"Arduino",pct:30,grade:""},{name:"Trabajo clase",pct:10,grade:""}]}]}];
+var state=JSON.parse(JSON.stringify(SUBJECTS));
+state.forEach(function(s){s.open=false;});
+function compAvg(c){var g=c.exams.filter(function(e){return e.grade!==""&&e.pct>0;});if(!g.length)return null;var t=g.reduce(function(a,e){return a+e.pct;},0);if(!t)return null;return g.reduce(function(a,e){return a+parseFloat(e.grade)*e.pct;},0)/t;}
+function subjFinal(s){var hw=s.comps.length>1&&s.comps[0].weight;if(hw){var tot=0,used=0;for(var i=0;i<s.comps.length;i++){var ca=compAvg(s.comps[i]);if(ca!==null){tot+=ca*s.comps[i].weight;used+=s.comps[i].weight;}}if(!used)return null;return tot/used;}return compAvg(s.comps[0]);}
+function fmtN(v){if(v===null)return"—";return(Math.round(v*100)/100).toString();}
+function colorC(v){if(v===null)return"ca";if(v>=5)return"cg";if(v>=4)return"ca";return"cr";}
+function updateGlobal(){var finals=[],cn=0;for(var i=0;i<state.length;i++){var f=subjFinal(state[i]);if(f!==null){finals.push(f);cn++;}}var g=finals.length?finals.reduce(function(a,b){return a+b;},0)/finals.length:null;var gv=document.getElementById("gv");gv.textContent=fmtN(g);gv.className="gval "+colorC(g);var gb=document.getElementById("gb");if(g!==null){if(g>=9){gb.className="gbadge bok";gb.textContent="🏆 Matrícula de honor";}else if(g>=7){gb.className="gbadge bok";gb.textContent="🎯 Notable";}else if(g>=5){gb.className="gbadge bok";gb.textContent="✅ Aprobado";}else if(g>=4){gb.className="gbadge bmid";gb.textContent="⚠️ En riesgo";}else{gb.className="gbadge bko";gb.textContent="❌ Suspenso";}}else{gb.className="gbadge bnone";gb.textContent="Sin notas aún";}var ap=0,su=0;for(var j=0;j<state.length;j++){var f2=subjFinal(state[j]);if(f2!==null){if(f2>=5)ap++;else su++;}}document.getElementById("sa").textContent=finals.length?ap:"—";document.getElementById("ss").textContent=finals.length?su:"—";document.getElementById("sc2").textContent=cn||"—";}
+function render(){var list=document.getElementById("list");var sy=window.scrollY;list.innerHTML="";for(var si=0;si<state.length;si++){(function(si){var s=state[si];var fin=subjFinal(s);var card=document.createElement("div");card.className="sc"+(s.open?" open":"");var head=document.createElement("div");head.className="sh";head.onclick=function(){state[si].open=!state[si].open;render();};var nm=document.createElement("div");nm.className="sname";nm.textContent=s.name;var sf=document.createElement("div");sf.className="sfin "+colorC(fin);sf.id="sf"+si;sf.textContent=fmtN(fin);var ch=document.createElement("div");ch.className="chev"+(s.open?" open":"");ch.textContent="▾";head.appendChild(nm);head.appendChild(sf);head.appendChild(ch);card.appendChild(head);var body=document.createElement("div");body.className="sb"+(s.open?" open":"");for(var ci=0;ci<s.comps.length;ci++){(function(ci){var comp=s.comps[ci];if(comp.label){var lbl=document.createElement("div");lbl.className="sec-label";lbl.textContent=comp.label;body.appendChild(lbl);}var cols=document.createElement("div");cols.className="ecols";cols.innerHTML='<span class="cn">Prueba</span><span class="cpct">%</span><span class="cgr">Nota</span><span class="cc">Ap.</span>';body.appendChild(cols);for(var ei=0;ei<comp.exams.length;ei++){(function(ei){var ex=comp.exams[ei];var contrib=(ex.grade!==""&&ex.pct>0)?((parseFloat(ex.grade)*ex.pct)/100).toFixed(2):"—";var row=document.createElement("div");row.className="erow";row.id="row"+si+"-"+ci+"-"+ei;var inp=document.createElement("input");inp.className="ename ro";inp.value=ex.name;inp.readOnly=true;var ipct=document.createElement("input");ipct.className="epct";ipct.type="number";ipct.value=ex.pct;ipct.readOnly=true;var igrd=document.createElement("input");igrd.className="egrade";igrd.type="number";igrd.min=0;igrd.max=10;igrd.step=0.1;igrd.placeholder="—";igrd.value=ex.grade;igrd.oninput=(function(si,ci,ei){return function(){var v=parseFloat(this.value);state[si].comps[ci].exams[ei].grade=isNaN(v)?"":Math.max(0,Math.min(10,v));lightUpdate(si,ci,ei);};})(si,ci,ei);var ic=document.createElement("span");ic.className="econtr";ic.id="ec"+si+"-"+ci+"-"+ei;ic.textContent=contrib;row.appendChild(inp);row.appendChild(ipct);row.appendChild(igrd);row.appendChild(ic);body.appendChild(row);})(ei);}})(ci);}card.appendChild(body);list.appendChild(card);})(si);}updateGlobal();window.scrollTo(0,sy);}
+function lightUpdate(si,ci,ei){var s=state[si];var fin=subjFinal(s);var sfEl=document.getElementById("sf"+si);if(sfEl){sfEl.textContent=fmtN(fin);sfEl.className="sfin "+colorC(fin);}var ex=s.comps[ci].exams[ei];var contrib=(ex.grade!==""&&ex.pct>0)?((parseFloat(ex.grade)*ex.pct)/100).toFixed(2):"—";var ecEl=document.getElementById("ec"+si+"-"+ci+"-"+ei);if(ecEl)ecEl.textContent=contrib;updateGlobal();}
+function guardar(){var snap=state.map(function(s){return{comps:s.comps.map(function(c){return{exams:c.exams.map(function(e){return e.grade;})};})};});var json=JSON.stringify(snap);try{localStorage.setItem("mn_save",json);}catch(e){}var blob=new Blob([json],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="misnotas_guardado.json";a.click();URL.revokeObjectURL(url);showStatus("✅ Guardado");}
+function cargar(){var inp=document.createElement("input");inp.type="file";inp.accept=".json";inp.onchange=function(){var file=inp.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(e){try{var snap=JSON.parse(e.target.result);for(var i=0;i<snap.length&&i<state.length;i++){for(var c=0;c<snap[i].comps.length&&c<state[i].comps.length;c++){for(var j=0;j<snap[i].comps[c].exams.length&&j<state[i].comps[c].exams.length;j++){state[i].comps[c].exams[j].grade=snap[i].comps[c].exams[j];}}}render();showStatus("📂 Cargado");}catch(err){showStatus("❌ Error");}};reader.readAsText(file);};inp.click();}
+function autoSave(){try{var snap=state.map(function(s){return{comps:s.comps.map(function(c){return{exams:c.exams.map(function(e){return e.grade;})};})};});localStorage.setItem("mn_auto",JSON.stringify(snap));}catch(e){}}
+try{var auto=localStorage.getItem("mn_auto");if(auto){var snap=JSON.parse(auto);for(var i=0;i<snap.length&&i<state.length;i++){for(var c=0;c<snap[i].comps.length&&c<state[i].comps.length;c++){for(var j=0;j<snap[i].comps[c].exams.length&&j<state[i].comps[c].exams.length;j++){state[i].comps[c].exams[j].grade=snap[i].comps[c].exams[j];}}}}}catch(e){}
+var _lu=lightUpdate;lightUpdate=function(si,ci,ei){_lu(si,ci,ei);autoSave();};
+function showStatus(msg){var el=document.getElementById("sts");el.textContent=msg;setTimeout(function(){el.textContent="";},3000);}
+function resetNotas(){if(confirm("¿Borrar todas las notas?")){for(var i=0;i<state.length;i++)for(var c=0;c<state[i].comps.length;c++)for(var j=0;j<state[i].comps[c].exams.length;j++)state[i].comps[c].exams[j].grade="";autoSave();render();}}
+render();
+function switchTab(tab){["notas","cal","res"].forEach(function(t){document.getElementById("sec-"+t).className="section"+(tab===t?" active":"");document.getElementById("tab-"+t).className="tab"+(tab===t?" active":"");});if(tab==="cal")renderCal();if(tab==="res")renderRes();}
+var calYear,calMonth,calEvents={};
+(function(){var now=new Date();calYear=now.getFullYear();calMonth=now.getMonth();try{var s=localStorage.getItem("mn_cal");if(s)calEvents=JSON.parse(s);}catch(e){}})();
+function saveCal(){try{localStorage.setItem("mn_cal",JSON.stringify(calEvents));}catch(e){}}
+var MONTHS=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+var SUBJ_COLORS=["#a29bfe","#55efc4","#fd79a8","#fdcb6e","#00b894","#ffd166","#0984e3","#ff7675","#d63031","#e17055","#8B4513"];
+function calKey(y,m,d){return y+"-"+(m+1)+"-"+d;}
+function calPrev(){calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCal();}
+function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCal();}
+function renderCal(){document.getElementById("cal-month").textContent=MONTHS[calMonth]+" "+calYear;var grid=document.getElementById("cal-grid");grid.innerHTML="";["L","M","X","J","V","S","D"].forEach(function(d){var el=document.createElement("div");el.className="cal-dow";el.textContent=d;grid.appendChild(el);});var first=(new Date(calYear,calMonth,1).getDay()+6)%7;var days=new Date(calYear,calMonth+1,0).getDate();var today=new Date();var itm=today.getFullYear()===calYear&&today.getMonth()===calMonth;for(var i=0;i<first;i++){var b=document.createElement("div");b.className="cal-day empty";grid.appendChild(b);}for(var d=1;d<=days;d++){(function(d){var key=calKey(calYear,calMonth,d);var evs=calEvents[key]||[];var cell=document.createElement("div");cell.className="cal-day"+(itm&&today.getDate()===d?" today":"")+(evs.length?" has-exam":"");if(evs.length===1){cell.style.background=(SUBJ_COLORS[evs[0].si]||"#7c6af7")+"33";cell.style.borderColor=SUBJ_COLORS[evs[0].si]||"#7c6af7";}else if(evs.length>=2){var stops=[];var step=100/evs.length;evs.forEach(function(ev,i){var c=SUBJ_COLORS[ev.si]||"#7c6af7";stops.push(c+"55 "+Math.round(i*step)+"%, "+c+"55 "+Math.round((i+1)*step)+"%");});cell.style.background="linear-gradient(135deg,"+stops.join(",")+")";cell.style.borderColor=SUBJ_COLORS[evs[0].si]||"#7c6af7";}var dn=document.createElement("div");dn.className="cal-dn";dn.textContent=d;cell.appendChild(dn);if(evs.length){var dots=document.createElement("div");dots.className="cal-dots";evs.forEach(function(ev){var dot=document.createElement("div");dot.className="cal-dot";dot.style.background=SUBJ_COLORS[ev.si]||"#7c6af7";dots.appendChild(dot);});cell.appendChild(dots);}cell.onclick=function(){openDay(calYear,calMonth,d);};grid.appendChild(cell);})(d);}}
+var modalState={phase:"list",key:"",year:0,month:0,day:0,selSi:-1};
+function openDay(y,m,d){modalState.key=calKey(y,m,d);modalState.year=y;modalState.month=m;modalState.day=d;modalState.phase="list";document.getElementById("modal-title").textContent=d+" de "+MONTHS[m]+" "+y;document.getElementById("modal-overlay").className="modal-overlay open";renderModal();}
+function closeModal(e){if(e.target===document.getElementById("modal-overlay"))closeModalDirect();}
+function closeModalDirect(){document.getElementById("modal-overlay").className="modal-overlay";renderCal();}
+function renderModal(){var body=document.getElementById("modal-body");body.innerHTML="";var evs=calEvents[modalState.key]||[];if(modalState.phase==="list"){if(evs.length){evs.forEach(function(ev,i){var row=document.createElement("div");row.className="exam-event";var info=document.createElement("div");var n=document.createElement("div");n.className="exam-event-name";n.textContent=ev.label;var s=document.createElement("div");s.className="exam-event-sub";s.textContent=state[ev.si].name;info.appendChild(n);info.appendChild(s);var db=document.createElement("button");db.className="exam-event-del";db.textContent="×";db.onclick=(function(i){return function(){calEvents[modalState.key].splice(i,1);if(!calEvents[modalState.key].length)delete calEvents[modalState.key];saveCal();renderModal();};})(i);row.appendChild(info);row.appendChild(db);body.appendChild(row);});}else{var empty=document.createElement("div");empty.style.cssText="color:var(--muted);font-size:12px;margin-bottom:12px";empty.textContent="Sin exámenes este día.";body.appendChild(empty);}var ab=document.createElement("button");ab.className="add-exam-event";ab.textContent="+ Añadir examen";ab.onclick=function(){modalState.phase="pick";renderModal();};body.appendChild(ab);}else if(modalState.phase==="pick"){var back=document.createElement("button");back.className="picker-back";back.textContent="← Volver";back.onclick=function(){modalState.phase="list";renderModal();};body.appendChild(back);var pt=document.createElement("div");pt.className="picker-title";pt.textContent="Elige la asignatura:";body.appendChild(pt);var list=document.createElement("div");list.className="subj-picker";state.forEach(function(s,si){var btn=document.createElement("button");btn.className="subj-opt";btn.textContent=s.name;btn.onclick=function(){modalState.selSi=si;modalState.phase="examPick";renderModal();};list.appendChild(btn);});body.appendChild(list);}else if(modalState.phase==="examPick"){var back2=document.createElement("button");back2.className="picker-back";back2.textContent="← Volver";back2.onclick=function(){modalState.phase="pick";renderModal();};body.appendChild(back2);var subj=state[modalState.selSi];var color=SUBJ_COLORS[modalState.selSi]||"#7c6af7";var pt2=document.createElement("div");pt2.className="picker-title";pt2.textContent="Elige el examen de "+subj.name+":";body.appendChild(pt2);var picker=document.createElement("div");picker.className="subj-picker";subj.comps.forEach(function(comp){comp.exams.forEach(function(ex){var btn=document.createElement("button");btn.className="subj-opt";btn.textContent=(comp.label?"["+comp.label+"] ":"")+ex.name;btn.style.borderLeftColor=color;btn.style.borderLeftWidth="3px";btn.onclick=(function(label){return function(){if(!calEvents[modalState.key])calEvents[modalState.key]=[];calEvents[modalState.key].push({si:modalState.selSi,label:label});saveCal();modalState.phase="list";renderModal();};})(ex.name);picker.appendChild(btn);});});body.appendChild(picker);}}
+var resGrades={};try{var rg=localStorage.getItem("mn_res");if(rg)resGrades=JSON.parse(rg);}catch(e){}
+function saveRes(){try{localStorage.setItem("mn_res",JSON.stringify(resGrades));}catch(e){}}
+function resExpKey(k,idx){return k+"_exp_"+idx;}
+function resRealKey(k,idx){return k+"_real_"+idx;}
+function findExamIndices(si,label){var subj=state[si];if(!subj)return null;for(var ci=0;ci<subj.comps.length;ci++){for(var ei=0;ei<subj.comps[ci].exams.length;ei++){if(subj.comps[ci].exams[ei].name===label)return{ci:ci,ei:ei};}}return null;}
+function renderRes(){var wrap=document.getElementById("res-wrap");wrap.innerHTML="";var allEvs=[];Object.keys(calEvents).forEach(function(k){var p=k.split("-");var y=parseInt(p[0]),m=parseInt(p[1])-1,d=parseInt(p[2]);var date=new Date(y,m,d);(calEvents[k]||[]).forEach(function(ev,idx){allEvs.push({key:k,date:date,y:y,m:m,d:d,ev:ev,idx:idx});});});if(!allEvs.length){var empty=document.createElement("div");empty.className="res-empty";empty.innerHTML="📅 No hay exámenes en el calendario.<br>Añádelos desde la pestaña Calendario.";wrap.appendChild(empty);return;}allEvs.sort(function(a,b){return a.date-b.date;});var today=new Date();today.setHours(0,0,0,0);var curMonth="";allEvs.forEach(function(item){var ml=MONTHS[item.m]+" "+item.y;if(ml!==curMonth){curMonth=ml;var mle=document.createElement("div");mle.className="res-month-label";mle.textContent=ml;wrap.appendChild(mle);}var isFuture=item.date>=today;var expK=resExpKey(item.key,item.idx);var realK=resRealKey(item.key,item.idx);var sExp=resGrades[expK]||"";var sReal=resGrades[realK]||"";var color=SUBJ_COLORS[item.ev.si]||"#7c6af7";var card=document.createElement("div");card.className="res-card"+(isFuture?" res-future":"");card.style.borderLeftColor=color;card.style.borderLeftWidth="3px";var dot=document.createElement("div");dot.className="res-dot";dot.style.background=color;var info=document.createElement("div");info.className="res-info";var wk=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];var de=document.createElement("div");de.className="res-date";de.textContent=wk[item.date.getDay()]+" "+item.d+" de "+MONTHS[item.m];var se=document.createElement("div");se.className="res-subj";se.textContent=state[item.ev.si]?state[item.ev.si].name:"?";var ee=document.createElement("div");ee.className="res-exam";ee.textContent=item.ev.label;info.appendChild(de);info.appendChild(se);info.appendChild(ee);var gw=document.createElement("div");gw.className="res-grade-wrap";var eb=document.createElement("div");eb.className="res-box";var el=document.createElement("div");el.className="res-box-lbl";el.textContent="Espero";var ei=document.createElement("input");ei.className="res-grade-inp";ei.type="number";ei.min=0;ei.max=10;ei.step=0.1;ei.placeholder="—";ei.value=sExp;ei.oninput=(function(expK){return function(){var v=parseFloat(this.value);resGrades[expK]=isNaN(v)?"":Math.max(0,Math.min(10,v)).toString();saveRes();};})(expK);eb.appendChild(el);eb.appendChild(ei);var rb=document.createElement("div");rb.className="res-box";var rl=document.createElement("div");rl.className="res-box-lbl";rl.textContent="Saqué";var ri=document.createElement("input");ri.className="res-grade-inp res-inp-real";ri.type="number";ri.min=0;ri.max=10;ri.step=0.1;ri.placeholder="—";ri.value=sReal;var badge=document.createElement("div");badge.className="res-grade-badge";function updB(v){if(v===""){badge.textContent="";return;}var n=parseFloat(v);if(isNaN(n)){badge.textContent="";return;}if(n>=9)badge.textContent="🏆";else if(n>=7)badge.textContent="🎯";else if(n>=5)badge.textContent="✅";else if(n>=4)badge.textContent="⚠️";else badge.textContent="❌";}updB(sReal);ri.oninput=(function(realK,si,label,badge){return function(){var v=parseFloat(this.value);var val=isNaN(v)?"":Math.max(0,Math.min(10,v)).toString();resGrades[realK]=val;saveRes();updB(val);if(val!==""){var idx=findExamIndices(si,label);if(idx){state[si].comps[idx.ci].exams[idx.ei].grade=parseFloat(val);autoSave();var sfEl=document.getElementById("sf"+si);if(sfEl){var f=subjFinal(state[si]);sfEl.textContent=fmtN(f);sfEl.className="sfin "+colorC(f);}updateGlobal();}}};})(realK,item.ev.si,item.ev.label,badge);rb.appendChild(rl);rb.appendChild(ri);gw.appendChild(eb);gw.appendChild(rb);gw.appendChild(badge);card.appendChild(dot);card.appendChild(info);card.appendChild(gw);wrap.appendChild(card);});}
+renderCal();
+</script>
+</body>
+</html>
